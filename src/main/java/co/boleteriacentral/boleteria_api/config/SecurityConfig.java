@@ -77,7 +77,7 @@ public class SecurityConfig {
         convertidor.setJwtGrantedAuthoritiesConverter(roles);
         return convertidor;
     }
-
+    /*
     @Bean
     public CorsConfigurationSource corsConfigurationSource(@Value("${cors.origenes}") List<String> origenes) {
         CorsConfiguration permisos = new CorsConfiguration();
@@ -88,4 +88,28 @@ public class SecurityConfig {
         fuente.registerCorsConfiguration("/api/**", permisos);
         return fuente;
     }
+    */
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(
+            @Value("${cors.origenes}") List<String> origenes) {
+
+        CorsConfiguration permisos = new CorsConfiguration();
+
+        permisos.setAllowedOrigins(origenes);
+        permisos.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+        permisos.setAllowedHeaders(List.of("*"));
+        permisos.setAllowCredentials(false);
+        permisos.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource fuente =
+                new UrlBasedCorsConfigurationSource();
+
+        fuente.registerCorsConfiguration("/**", permisos);
+
+        return fuente;
+    }
+
 }
